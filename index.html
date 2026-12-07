@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NPB ペナントマネージャー Ver.1.3.5</title>
+<title>NPB ペナントマネージャー Ver.1.3.9</title>
 <style>
 :root{--bg:#0b1220;--panel:#131f33;--panel2:#1a2a43;--line:#2b3d59;--text:#edf4ff;--muted:#a6b7d0;--accent:#53c7a6;--gold:#f3c969;--red:#ff8181}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172945,#0b1220 65%);color:var(--text);font-family:system-ui,"Yu Gothic",Meiryo,sans-serif}header{padding:22px max(16px,calc((100vw - 1200px)/2));border-bottom:1px solid var(--line);background:#0b1220cc;position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}h1{margin:0;font-size:clamp(22px,4vw,34px);letter-spacing:.04em}header p{margin:5px 0 0;color:var(--muted);font-size:13px}.wrap{max-width:1200px;margin:auto;padding:18px 14px 50px}.top{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}.panel{background:linear-gradient(145deg,#17263c,#101b2d);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 8px 25px #0002}.panel h2{margin:0 0 12px;font-size:17px}.muted{color:var(--muted)}.small{font-size:12px}.big{font-size:28px;font-weight:800}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.between{justify-content:space-between}select,button,input{font:inherit;color:var(--text);background:#0d1829;border:1px solid #3a506f;border-radius:9px;padding:9px 11px}button{cursor:pointer;background:#203653;transition:.15s}button:hover{filter:brightness(1.2);transform:translateY(-1px)}button.primary{background:var(--accent);color:#06251e;border-color:transparent;font-weight:800}button.gold{background:#725923;border-color:#b28a35}button.danger{background:#512e3b}.nav{display:flex;gap:7px;overflow:auto;margin:16px 0}.nav button{white-space:nowrap}.nav button.active{background:var(--accent);color:#08241e;border-color:transparent;font-weight:800}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wide{grid-column:1/-1}.teamgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.teamcard{padding:10px;border:1px solid var(--line);border-radius:10px;background:#101b2d;cursor:pointer}.teamcard.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.teamcard strong{display:block}.teamcard span{font-size:12px;color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 7px;text-align:left;border-bottom:1px solid #293a54;white-space:nowrap}th{color:var(--muted);font-weight:600;background:#17263b;position:sticky;top:0}td select{padding:5px;max-width:115px}.tablewrap{overflow:auto;max-height:530px;border:1px solid var(--line);border-radius:10px}.tag{display:inline-block;padding:3px 7px;border-radius:20px;background:#263d5c;color:#dceaff;font-size:11px}.grade{display:inline-block;min-width:24px;text-align:center;border-radius:5px;padding:2px 5px;font-weight:900;color:#07111f}.grade-S{background:#ff6b6b}.grade-A{background:#ff9f43}.grade-B{background:#ffd166}.grade-C{background:#8bd17c}.grade-D{background:#61c7d4}.grade-E{background:#6fa8ff}.grade-F{background:#a78bfa}.grade-G{background:#a1a1aa}.resultbox{margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:auto}.resultbox table{min-width:0;width:100%}.resultbox td,.resultbox th{text-align:center}.resultbox .playername{text-align:left}.hit-rbi{font-weight:900;color:#ffce72}.hit-no-rbi{color:#ff626e;font-weight:400}.inning-hit{font-size:12px}.score-hit{color:#a7f1d8;font-weight:800}.pitching-table th,.pitching-table td{text-align:center}.scoreboard-table th,.scoreboard-table td{text-align:center;padding:4px 5px;font-size:12px;letter-spacing:-.035em}.scoreboard-table td:first-child,.scoreboard-table th:first-child{text-align:left;padding-left:6px;padding-right:6px}
@@ -180,7 +180,7 @@
 <section class="panel"><h2>チーム状況</h2><div class="statline"><div class="stat"><span class="muted small">順位</span><b id="rank">—</b></div><div class="stat"><span class="muted small">ゲーム差</span><b id="gamesBehind">—</b></div></div><div style="margin-top:12px"><div class="row between"><span class="muted small">チーム総合力</span><b id="strength">—</b></div><div class="bar"><i id="strengthBar" style="width:0%"></i></div></div><div style="margin-top:12px" class="row between"><span class="muted small">資金</span><b id="money">—</b></div></section>
 <section class="panel"><h2>次の試合</h2><div class="scoreboard"><div><div class="team" id="homeName">—</div><span class="muted small">ホーム</span></div><div><div class="score" id="nextVs">VS</div><span class="muted small" id="nextGame">第1節</span></div><div><div class="team" id="awayName">—</div><span class="muted small">ビジター</span></div></div><div class="actions"><button class="primary" id="playBtn">▶ 1試合進める</button><button id="weekBtn">⏩ 1週間進める</button><button class="gold" id="seasonBtn">シーズン終了まで進める</button></div></section>
 </div>
-<div class="nav" id="nav"><button class="active" data-tab="home">概要</button><button data-tab="lineup">一軍・スタメン</button><button data-tab="farm">二軍・育成</button><button data-tab="roster">選手名鑑</button><button data-tab="standings">順位表</button><button data-tab="offseason">オフシーズン</button><button data-tab="observer">他球団を見る</button></div>
+<div class="nav" id="nav"><button class="active" data-tab="home">概要</button><button data-tab="lineup">一軍・スタメン</button><button data-tab="farm">二軍・育成</button><button data-tab="roster">選手名鑑</button><button data-tab="standings">順位表</button><button data-tab="offseason">オフシーズン</button><button data-tab="observer">他球団を見る</button><button data-tab="notices">お知らせ</button></div>
 
 <!-- 概要タブ -->
 <section id="tab-home" class="grid">
@@ -252,6 +252,34 @@
   <!-- グループ4: 契約更改 -->
   <div id="offgroup-contract" class="hidden">
     <div id="contractLog"></div>
+  </div>
+</section>
+
+<!-- お知らせタブ -->
+<section id="tab-notices" class="hidden">
+  <div class="panel">
+    <div class="row between">
+      <div>
+        <h2>📢 お知らせ・アップデートノート</h2>
+        <p class="muted small">ゲームの更新内容や変更点を確認できます。</p>
+      </div>
+      <span class="tag good">最新版 Ver.1.3.9</span>
+    </div>
+    <div class="notice" style="margin:12px 0">
+      <b>Ver.1.3.9（2026年12月7日）</b>
+      <ul>
+        <li>選手詳細の野手成績で、打席数の項目名を「出場試合」から「打席数」に修正しました。</li>
+        <li>お知らせ欄を追加し、アップデート内容を確認できるようにしました。</li>
+      </ul>
+    </div>
+    <h3>過去のアップデート</h3>
+    <div class="log">
+      <div><b>Ver.1.3.8</b><br>12球団の選手年齢を2026年12月31日時点の満年齢に合わせて更新しました。</div>
+      <div><b>Ver.1.3.7</b><br>野手の疲労機能を廃止しました（投手の疲労は維持）。試合結果の文字を大きくし、成績欄を横3列に配置しました。</div>
+      <div><b>Ver.1.3.6</b><br>外国人選手の一軍登録上限を4人に変更しました。</div>
+      <div><b>Ver.1.3.5</b><br>試合結果の表示をコンパクト化し、選手詳細の成績表示と調子変化時の自動スタメン編成設定を調整しました。</div>
+      <div><b>Ver.1.3.0〜1.3.4</b><br>試合結果画面、投手起用、疲労回復、打撃・投球バランスなどを段階的に調整しました。</div>
+    </div>
   </div>
 </section>
 
@@ -545,7 +573,7 @@ function renderLineupPlayerDetail(){
  if(!p)return `<aside class="lineup-player-detail lineup-detail-empty"><div class="lineup-detail-empty-icon">選手</div><b>選手能力</b><span>選手プレートをタップすると<br>ここに能力が表示されます</span></aside>`;
  const s=p.stats||{},pitching=p.pos==="投";
  const abilities=pitching?[["球威",p.velo||0],["制球",p.control||0],["スタミナ",p.stamina||0],["総合",overall(p)]]:[["ミート",p.bat||0],["パワー",p.power||0],["走力",p.speed||0],["守備",p.field||0],["総合",overall(p)]];
- const results=pitching?[["防御率",era(p)],["勝敗",`${s.win||0}勝 ${s.loss||0}敗`],["投球回",`${Number(s.ip||0).toFixed(1)}回`],["奪三振",s.k||0],["HLD",s.hold||0],["S",s.save||0]]:[["打率",avg(p)],["出場試合",s.g||0],["安打",s.h||0],["本塁打",s.hr||0],["打点",s.rbi||0],["盗塁",s.steal||s.sb||0]];
+ const results=pitching?[["防御率",era(p)],["勝敗",`${s.win||0}勝 ${s.loss||0}敗`],["投球回",`${Number(s.ip||0).toFixed(1)}回`],["奪三振",s.k||0],["HLD",s.hold||0],["S",s.save||0]]:[["打率",avg(p)],["打席数",s.g||0],["安打",s.h||0],["本塁打",s.hr||0],["打点",s.rbi||0],["盗塁",s.steal||s.sb||0]];
  const cells=abilities.map(([k,v])=>`<div class="lineup-detail-cell ability-cell"><span>${k}</span><b><i style="background:${abilityColor(v)};color:#101827">${abilityRank(v)}</i>${esc(v)}</b></div>`).join("");
  const stats=results.map(([k,v])=>`<div class="lineup-detail-result"><span>${k}</span><b>${esc(v)}</b></div>`).join("");
  return `<aside class="lineup-player-detail"><div class="lineup-detail-head"><div><b>${esc(p.name)}</b><span>${p.farm?"二軍":"一軍"}／${pitching?"投手":esc(p.lineupPos||p.pos)}</span></div><span class="lineup-detail-close" title="選択中">能力</span></div><div class="lineup-detail-grid">${cells}</div><div class="lineup-detail-results">${stats}</div></aside>`;
@@ -946,7 +974,7 @@ function showPlayerDetail(id){
   .filter((x,i,a)=>a.findIndex(y=>y.season===x.season)===i)
   .sort((a,b)=>b.season-a.season);
  const pitching=p.pos==="投";
- const head=pitching?["年度","登板","勝","敗","防御率","投球回","奪三振","H","S"]:["年度","出場試合","打率","打数","安打","本塁打","打点","盗塁","四球"];
+ const head=pitching?["年度","登板","勝","敗","防御率","投球回","奪三振","H","S"]:["年度","打席数","打率","打数","安打","本塁打","打点","盗塁","四球"];
  const body=rows.map(x=>{
   const z=x.stats||{},ip=Number(z.ip||0),eraValue=ip?(Number(z.er||0)*9/ip).toFixed(2):"—";
   const avgValue=(Number(z.ab||0)>0?(Number(z.h||0)/Number(z.ab||1)).toFixed(3).replace(/^0/,""):".000");
